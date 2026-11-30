@@ -1,8 +1,0 @@
-{
-  "microsoft-edge.compat-api": {
-    "enabled": false
-  },
-  "css.validate": true,
-  "typescript.validate.enable": true,
-  "javascript.validate.enable": true
-}

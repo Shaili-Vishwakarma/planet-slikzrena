@@ -15,7 +15,17 @@ dist-ssr/
 .env.production.local
 *.env
 
+# Internal Documentation & Notes (Not needed for production website)
+MISSION_LOG.md
+PORTOFOLIO_DATA.md
+scroll-animation-best-practices.md
+
+# Development & QA Testing Automation Scripts
+scripts/
+
 # Editor & OS Artifacts
+.vscode/
+.hintrc
 .DS_Store
 Thumbs.db
 *.suo
@@ -23,6 +33,10 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+
+# Raw Unused Master Photos (Website uses shaili-portrait-clean.png)
+public/shaili-original.jpg
+public/shaili-portrait.png
 
 # Logs & Diagnostics
 npm-debug.log*
