@@ -48,3 +48,5 @@ pnpm-debug.log*
 # Temporary QA Screenshots & Scratch Artifacts
 *.png.tmp
 capture-*.png
+
+.vercel

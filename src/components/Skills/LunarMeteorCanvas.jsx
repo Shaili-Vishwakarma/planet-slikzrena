@@ -1,6 +1,8 @@
-import React, { useRef, useEffect, useState, useCallback } from 'react';
-import { X, Sparkles, Move, Info, CheckCircle2 } from 'lucide-react';
+import React, { useRef, useEffect, useState, useCallback, useMemo } from 'react';
+import { Move, Sparkles } from 'lucide-react';
 import { TechLogo } from './TechLogos';
+import { TechDetailsPanel } from './TechDetailsPanel';
+import { TECH_GALAXY_DATA } from '../../config/techGalaxyData';
 
 /**
  * 13 Verified Technologies divided into 3 Progressive Batches
@@ -16,8 +18,8 @@ const SKILL_BATCHES = {
       role: 'Core AI/ML Pipelines, FastAPI & Algorithmic Systems',
       impactXPercent: 0.50,
       targetRestingXPercent: 0.50,
-      targetRestingYPercent: 0.40,
-      accentColor: '#3776ab',
+      targetRestingYPercent: 0.38,
+      accentColor: '#38bdf8',
     },
     {
       id: 'react',
@@ -27,8 +29,8 @@ const SKILL_BATCHES = {
       role: 'High-Performance Interactive SPAs & Three.js UI',
       impactXPercent: 0.22,
       targetRestingXPercent: 0.22,
-      targetRestingYPercent: 0.28,
-      accentColor: '#61dafb',
+      targetRestingYPercent: 0.26,
+      accentColor: '#00f0ff',
     },
     {
       id: 'node',
@@ -36,10 +38,10 @@ const SKILL_BATCHES = {
       batch: 1,
       category: 'Backend Development',
       role: 'Asynchronous APIs, Express.js & Microservices',
-      impactXPercent: 0.16,
-      targetRestingXPercent: 0.16,
-      targetRestingYPercent: 0.48,
-      accentColor: '#5fa04e',
+      impactXPercent: 0.18,
+      targetRestingXPercent: 0.18,
+      targetRestingYPercent: 0.46,
+      accentColor: '#22c55e',
     },
     {
       id: 'java',
@@ -47,10 +49,10 @@ const SKILL_BATCHES = {
       batch: 1,
       category: 'Programming Languages',
       role: 'Spring Boot Microservices & Enterprise Architecture',
-      impactXPercent: 0.82,
-      targetRestingXPercent: 0.82,
+      impactXPercent: 0.80,
+      targetRestingXPercent: 0.80,
       targetRestingYPercent: 0.32,
-      accentColor: '#ea2d2e',
+      accentColor: '#f97316',
     },
   ],
   batch2: [
@@ -63,18 +65,18 @@ const SKILL_BATCHES = {
       impactXPercent: 0.62,
       targetRestingXPercent: 0.62,
       targetRestingYPercent: 0.20,
-      accentColor: '#dd0031',
+      accentColor: '#ef4444',
     },
     {
       id: 'docker',
       name: 'Docker',
       batch: 2,
-      category: 'DevOps & Tools',
+      category: 'DevOps & Containers',
       role: 'Containerization across Microservices & Production',
-      impactXPercent: 0.68,
-      targetRestingXPercent: 0.68,
+      impactXPercent: 0.70,
+      targetRestingXPercent: 0.70,
       targetRestingYPercent: 0.46,
-      accentColor: '#2496ed',
+      accentColor: '#38bdf8',
     },
     {
       id: 'tensorflow',
@@ -85,7 +87,7 @@ const SKILL_BATCHES = {
       impactXPercent: 0.30,
       targetRestingXPercent: 0.30,
       targetRestingYPercent: 0.58,
-      accentColor: '#ff6f00',
+      accentColor: '#f97316',
     },
     {
       id: 'mongodb',
@@ -96,7 +98,7 @@ const SKILL_BATCHES = {
       impactXPercent: 0.82,
       targetRestingXPercent: 0.82,
       targetRestingYPercent: 0.60,
-      accentColor: '#47a248',
+      accentColor: '#22c55e',
     },
     {
       id: 'github',
@@ -104,10 +106,10 @@ const SKILL_BATCHES = {
       batch: 2,
       category: 'DevOps & Tools',
       role: 'Version Control, Collaborative Architecture & CI/CD',
-      impactXPercent: 0.60,
-      targetRestingXPercent: 0.60,
+      impactXPercent: 0.58,
+      targetRestingXPercent: 0.58,
       targetRestingYPercent: 0.64,
-      accentColor: '#ffffff',
+      accentColor: '#facc15',
     },
   ],
   batch3: [
@@ -120,7 +122,7 @@ const SKILL_BATCHES = {
       impactXPercent: 0.38,
       targetRestingXPercent: 0.38,
       targetRestingYPercent: 0.20,
-      accentColor: '#3178c6',
+      accentColor: '#38bdf8',
     },
     {
       id: 'next',
@@ -130,7 +132,7 @@ const SKILL_BATCHES = {
       role: 'Server Components, SSR & Lakshya Platform',
       impactXPercent: 0.34,
       targetRestingXPercent: 0.34,
-      targetRestingYPercent: 0.40,
+      targetRestingYPercent: 0.38,
       accentColor: '#ffffff',
     },
     {
@@ -139,10 +141,10 @@ const SKILL_BATCHES = {
       batch: 3,
       category: 'Databases',
       role: 'Relational Schemas, Constraints & Audit Chains',
-      impactXPercent: 0.74,
-      targetRestingXPercent: 0.74,
-      targetRestingYPercent: 0.24,
-      accentColor: '#336791',
+      impactXPercent: 0.76,
+      targetRestingXPercent: 0.76,
+      targetRestingYPercent: 0.22,
+      accentColor: '#38bdf8',
     },
     {
       id: 'gemini',
@@ -152,17 +154,17 @@ const SKILL_BATCHES = {
       role: 'Saathi Contextual Study Companion & LLMs',
       impactXPercent: 0.46,
       targetRestingXPercent: 0.46,
-      targetRestingYPercent: 0.62,
-      accentColor: '#4285f4',
+      targetRestingYPercent: 0.58,
+      accentColor: '#a855f7',
     },
   ],
 };
 
 // Size scale hierarchy: Large (latest), Medium (previous), Small (first)
 const SIZE_SCALE = {
-  large: 58,
-  medium: 46,
-  small: 36,
+  large: 50,
+  medium: 40,
+  small: 32,
 };
 
 export const LunarMeteorCanvas = ({ scrollProgress = 0 }) => {
@@ -172,7 +174,17 @@ export const LunarMeteorCanvas = ({ scrollProgress = 0 }) => {
   // Active bubbles rendered in DOM for interaction
   const [activeBubbles, setActiveBubbles] = useState([]);
   const [activeStage, setActiveStage] = useState(0); // 0, 1, 2, 3
-  const [selectedSkill, setSelectedSkill] = useState(null);
+
+  // Interactive selection states for the dedicated details panel
+  const [selectedSkillId, setSelectedSkillId] = useState(null);
+  const [hoveredSkillId, setHoveredSkillId] = useState(null);
+
+  // Active skill to display in the right panel: hovered takes temporary precedence, otherwise selected
+  const activeSkillId = hoveredSkillId || selectedSkillId;
+  const displaySkill = useMemo(() => {
+    if (!activeSkillId) return null;
+    return TECH_GALAXY_DATA[activeSkillId] || null;
+  }, [activeSkillId]);
 
   // References for 60fps direct DOM updating
   const bubbleElsRef = useRef({});
@@ -194,8 +206,9 @@ export const LunarMeteorCanvas = ({ scrollProgress = 0 }) => {
 
   // Calculate target radius for a bubble based on its batch and current active stage
   const getTargetRadiusForSkill = useCallback((skillBatch, currentStage, screenW) => {
-    const scaleFactor = screenW < 480 ? 0.52 : screenW < 768 ? 0.68 : screenW < 1024 ? 0.85 : 1.0;
-    
+    const scaleFactor =
+      screenW < 480 ? 0.60 : screenW < 768 ? 0.72 : screenW < 1024 ? 0.82 : screenW < 1440 ? 0.92 : 1.0;
+
     // Latest batch = Large, Previous = Medium, Earliest = Small
     let baseR = SIZE_SCALE.large;
     if (currentStage === 2) {
@@ -213,8 +226,8 @@ export const LunarMeteorCanvas = ({ scrollProgress = 0 }) => {
   const launchSimultaneousBatch = useCallback(
     (skillsBatch, stageNum) => {
       const sim = simRef.current;
-      const w = sim.width || window.innerWidth || 1200;
-      const h = sim.height || 720;
+      const w = sim.width || 600;
+      const h = sim.height || 520;
       const surfaceY = h * 0.84; // Lunar horizon at 84%
 
       // Update simulation active stage
@@ -227,7 +240,7 @@ export const LunarMeteorCanvas = ({ scrollProgress = 0 }) => {
         b.mass = b.targetRadius;
       });
 
-      // Launch all meteors in this batch simultaneously from different positions & angles!
+      // Launch all meteors in this batch simultaneously from different positions & angles
       skillsBatch.forEach((skill, idx) => {
         const targetRadius = getTargetRadiusForSkill(skill.batch, stageNum, w);
         const targetX = w * skill.impactXPercent;
@@ -237,11 +250,10 @@ export const LunarMeteorCanvas = ({ scrollProgress = 0 }) => {
         const deltaY = targetY - (-40);
         const angleFactor = 0.58 + (idx % 3) * 0.08;
         const deltaX = deltaY * angleFactor;
-        const startX = targetX - deltaX + (Math.random() - 0.5) * 40;
-        const startY = -40 - Math.random() * 60;
+        const startX = targetX - deltaX + (Math.random() - 0.5) * 30;
+        const startY = -40 - Math.random() * 50;
 
         const travelDist = Math.hypot(targetX - startX, targetY - startY);
-        // High simultaneous speed so they fall together within ~25 frames
         const speed = 21 + Math.random() * 4;
         const totalFrames = Math.max(22, Math.round(travelDist / speed));
 
@@ -257,15 +269,14 @@ export const LunarMeteorCanvas = ({ scrollProgress = 0 }) => {
           vx: (targetX - startX) / totalFrames,
           vy: (targetY - startY) / totalFrames,
           framesRemaining: totalFrames,
-          length: 110 + Math.random() * 40,
+          length: 100 + Math.random() * 35,
           brightness: 0.9 + Math.random() * 0.1,
-          delay: Math.random() * 60, // Minimal delay: true simultaneous shower!
+          delay: Math.random() * 50,
           bornAt: Date.now(),
         });
       });
 
-      // Pre-seed bubbles in simulation state at target impact point with 0 radius & opacity
-      // to guarantee zero chance of mounting or clustering at (0, 0)
+      // Pre-seed bubbles in simulation state at target impact point
       skillsBatch.forEach((skill) => {
         const targetRadius = getTargetRadiusForSkill(skill.batch, stageNum, w);
         const targetX = w * skill.impactXPercent;
@@ -338,7 +349,7 @@ export const LunarMeteorCanvas = ({ scrollProgress = 0 }) => {
     if (currentStage > 0 && currentStage !== sim.activeStage) {
       sim.activeStage = currentStage;
       setActiveStage(currentStage);
-      const w = sim.width || window.innerWidth || 1200;
+      const w = sim.width || 600;
       sim.bubbles.forEach((b) => {
         b.targetRadius = getTargetRadiusForSkill(b.batch, currentStage, w);
         b.mass = b.targetRadius;
@@ -462,16 +473,16 @@ export const LunarMeteorCanvas = ({ scrollProgress = 0 }) => {
         ctx.moveTo(tailX, tailY);
         ctx.lineTo(m.currentX, m.currentY);
         ctx.strokeStyle = grad;
-        ctx.lineWidth = 2.6 * m.brightness;
+        ctx.lineWidth = 2.4 * m.brightness;
         ctx.lineCap = 'round';
         ctx.stroke();
 
         // Incandescent Meteor Head
         ctx.beginPath();
-        ctx.arc(m.currentX, m.currentY, 3.4 * m.brightness, 0, Math.PI * 2);
+        ctx.arc(m.currentX, m.currentY, 3.2 * m.brightness, 0, Math.PI * 2);
         ctx.fillStyle = '#ffffff';
         ctx.shadowColor = '#facc15';
-        ctx.shadowBlur = 14;
+        ctx.shadowBlur = 12;
         ctx.fill();
         ctx.shadowBlur = 0;
 
@@ -485,23 +496,23 @@ export const LunarMeteorCanvas = ({ scrollProgress = 0 }) => {
             id: `imp-${Date.now()}-${Math.random()}`,
             x: impactX,
             y: impactY,
-            radius: 6,
-            maxRadius: 54,
+            radius: 5,
+            maxRadius: 48,
             life: 1.0,
           });
 
           // 2. High-speed Spark Ejecta
-          for (let s = 0; s < 14; s++) {
+          for (let s = 0; s < 12; s++) {
             const sparkAngle = Math.PI + (Math.random() - 0.5) * Math.PI * 0.95;
-            const sparkSpeed = 2.0 + Math.random() * 4.0;
+            const sparkSpeed = 2.0 + Math.random() * 3.5;
             sim.sparks.push({
               x: impactX,
               y: impactY,
               vx: Math.cos(sparkAngle) * sparkSpeed,
-              vy: Math.sin(sparkAngle) * sparkSpeed - 1.5,
+              vy: Math.sin(sparkAngle) * sparkSpeed - 1.4,
               life: 1.0,
-              decay: 0.022 + Math.random() * 0.025,
-              size: 1.5 + Math.random() * 2,
+              decay: 0.024 + Math.random() * 0.025,
+              size: 1.4 + Math.random() * 1.8,
             });
           }
 
@@ -521,10 +532,10 @@ export const LunarMeteorCanvas = ({ scrollProgress = 0 }) => {
             x: impactX,
             y: impactY,
             vx: (Math.random() - 0.5) * 0.4,
-            vy: -4.5, // Initial upward launch velocity
+            vy: -4.2,
             targetRestingX: targetXRest,
             targetRestingY: targetYRest,
-            currentRadius: 8,
+            currentRadius: 6,
             targetRadius: skill.targetRadius,
             mass: skill.targetRadius,
             opacity: 0.35,
@@ -557,23 +568,23 @@ export const LunarMeteorCanvas = ({ scrollProgress = 0 }) => {
           ctx.beginPath();
           ctx.ellipse(imp.x, imp.y, imp.radius * 1.6, imp.radius * 0.45, 0, 0, Math.PI * 2);
           ctx.strokeStyle = `rgba(250, 204, 21, ${imp.life * 0.9})`;
-          ctx.lineWidth = 2.2;
+          ctx.lineWidth = 2.0;
           ctx.stroke();
 
           ctx.beginPath();
           ctx.ellipse(imp.x, imp.y, imp.radius * 0.85, imp.radius * 0.25, 0, 0, Math.PI * 2);
           ctx.strokeStyle = `rgba(254, 240, 138, ${imp.life * 0.95})`;
-          ctx.lineWidth = 1.4;
+          ctx.lineWidth = 1.3;
           ctx.stroke();
 
           // Upward light column
           if (imp.life > 0.25) {
-            const beamHeight = 85 * imp.life;
+            const beamHeight = 75 * imp.life;
             const beamGrad = ctx.createLinearGradient(imp.x, imp.y, imp.x, imp.y - beamHeight);
             beamGrad.addColorStop(0, `rgba(250, 204, 21, ${imp.life * 0.7})`);
             beamGrad.addColorStop(1, 'rgba(254, 240, 138, 0)');
             ctx.fillStyle = beamGrad;
-            ctx.fillRect(imp.x - 4, imp.y - beamHeight, 8, beamHeight);
+            ctx.fillRect(imp.x - 3.5, imp.y - beamHeight, 7, beamHeight);
           }
 
           activeImpacts.push(imp);
@@ -603,14 +614,13 @@ export const LunarMeteorCanvas = ({ scrollProgress = 0 }) => {
       sim.sparks = activeSparks;
 
       // ====================================================================
-      // 4. BUBBLE PHYSICS, DYNAMIC RESIZING & 2D COLLISION RESOLUTION
+      // 4. BUBBLE PHYSICS & 2D ELASTIC COLLISION RESOLUTION
       // ====================================================================
       const bubbles = sim.bubbles;
 
       for (let i = 0; i < bubbles.length; i++) {
         const b = bubbles[i];
 
-        // If meteor hasn't hit lunar surface yet, keep bubble hidden & skip physics
         if (b.hasImpacted === false) {
           b.opacity = 0;
           b.currentRadius = 0;
@@ -630,7 +640,6 @@ export const LunarMeteorCanvas = ({ scrollProgress = 0 }) => {
         // Skip normal velocity updates if currently being dragged by user pointer
         if (b.isDragging) continue;
 
-        // Apply velocities
         b.x += b.vx;
         b.y += b.vy;
 
@@ -640,7 +649,7 @@ export const LunarMeteorCanvas = ({ scrollProgress = 0 }) => {
           const dx = b.targetRestingX - b.x;
           b.vx += dx * 0.002;
           if (dy < -6) {
-            b.vy = Math.max(-4.5, dy * 0.045);
+            b.vy = Math.max(-4.2, dy * 0.045);
           } else {
             b.isAscending = false;
             b.vy = (Math.random() - 0.5) * 0.3;
@@ -650,17 +659,16 @@ export const LunarMeteorCanvas = ({ scrollProgress = 0 }) => {
           // Organic, gentle zero-g Brownian oscillation
           const dy = b.targetRestingY - b.y;
           const dx = b.targetRestingX - b.x;
-          // Very gentle home anchor spring keeping bubbles distributed across sky
-          b.vx += dx * 0.0006 + (Math.random() - 0.5) * 0.02;
-          b.vy += dy * 0.0006 + (Math.random() - 0.5) * 0.02;
+          b.vx += dx * 0.0007 + (Math.random() - 0.5) * 0.02;
+          b.vy += dy * 0.0007 + (Math.random() - 0.5) * 0.02;
           b.vx *= 0.985;
           b.vy *= 0.985;
         }
 
-        // Boundary constraints (reflect smoothly off viewport walls and above lunar ground)
-        const padX = b.currentRadius + 18;
-        const padTop = b.currentRadius + 80; // Keep safely below 80px sticky top navbar
-        const padBottom = surfaceY - b.currentRadius - 8;
+        // Boundary constraints (reflect smoothly within left galaxy chamber)
+        const padX = b.currentRadius + 14;
+        const padTop = b.currentRadius + 20;
+        const padBottom = surfaceY - b.currentRadius - 6;
 
         if (b.x < padX) {
           b.x = padX;
@@ -688,29 +696,28 @@ export const LunarMeteorCanvas = ({ scrollProgress = 0 }) => {
           const dx = b2.x - b1.x;
           const dy = b2.y - b1.y;
           const dist = Math.hypot(dx, dy);
-          const minDist = b1.currentRadius + b2.currentRadius + 6;
+          const minDist = b1.currentRadius + b2.currentRadius + 5;
 
           if (dist < minDist && dist > 0.001) {
             const nx = dx / dist;
             const ny = dy / dist;
             const overlap = minDist - dist;
 
-            // Handle dragging bubble collision: dragged bubble stays pinned to pointer, other bubble gets pushed!
+            // Handle dragging bubble collision: dragged bubble stays pinned to pointer, other bubble gets pushed
             if (b1.isDragging && !b2.isDragging) {
               b2.x += nx * overlap;
               b2.y += ny * overlap;
-              b2.vx += nx * 1.5;
-              b2.vy += ny * 1.5;
+              b2.vx += nx * 1.4;
+              b2.vy += ny * 1.4;
               continue;
             } else if (!b1.isDragging && b2.isDragging) {
               b1.x -= nx * overlap;
               b1.y -= ny * overlap;
-              b1.vx -= nx * 1.5;
-              b1.vy -= ny * 1.5;
+              b1.vx -= nx * 1.4;
+              b1.vy -= ny * 1.4;
               continue;
             }
 
-            // Normal symmetrical collision separation based on mass
             const totalMass = (b1.mass || 30) + (b2.mass || 30);
             const m1Ratio = (b2.mass || 30) / totalMass;
             const m2Ratio = (b1.mass || 30) / totalMass;
@@ -720,14 +727,10 @@ export const LunarMeteorCanvas = ({ scrollProgress = 0 }) => {
             b2.x += nx * overlap * m2Ratio;
             b2.y += ny * overlap * m2Ratio;
 
-            // Elastic impulse response
-            // relVx, relVy is velocity of b2 relative to b1: (v2 - v1)
-            // nx, ny is unit vector pointing from b1 to b2
             const relVx = b2.vx - b1.vx;
             const relVy = b2.vy - b1.vy;
             const vn = relVx * nx + relVy * ny;
 
-            // vn < 0 means b1 and b2 are moving towards each other along normal
             if (vn < 0) {
               const restitution = 0.85;
               const impulse = -((1 + restitution) * vn) / (1 / b1.mass + 1 / b2.mass);
@@ -839,9 +842,9 @@ export const LunarMeteorCanvas = ({ scrollProgress = 0 }) => {
 
       // Update position within section boundaries
       const surfaceY = sim.height * 0.84;
-      const padX = b.currentRadius + 18;
+      const padX = b.currentRadius + 14;
       const padTop = b.currentRadius + 18;
-      const padBottom = surfaceY - b.currentRadius - 8;
+      const padBottom = surfaceY - b.currentRadius - 6;
 
       b.x = Math.max(padX, Math.min(sim.width - padX, initialBx + deltaX));
       b.y = Math.max(padTop, Math.min(padBottom, initialBy + deltaY));
@@ -853,13 +856,13 @@ export const LunarMeteorCanvas = ({ scrollProgress = 0 }) => {
       window.removeEventListener('pointercancel', onPointerUp);
 
       b.isDragging = false;
-      // Clamp throw release velocity
-      b.vx = Math.max(-2.2, Math.min(2.2, b.vx));
-      b.vy = Math.max(-2.2, Math.min(2.2, b.vy));
+      b.vx = Math.max(-2.0, Math.min(2.0, b.vx));
+      b.vy = Math.max(-2.0, Math.min(2.0, b.vy));
 
-      // If it was a click without dragging, toggle the info panel!
+      // Click without dragging selects this technology persistently
       if (!hasMoved) {
-        setSelectedSkill((prev) => (prev?.id === skill.id ? null : skill));
+        setSelectedSkillId(skill.id);
+        setHoveredSkillId(null);
       }
     };
 
@@ -870,108 +873,104 @@ export const LunarMeteorCanvas = ({ scrollProgress = 0 }) => {
 
   return (
     <div
-      ref={containerRef}
-      className="lunar-meteor-viewport"
+      className="skills-galaxy-split-container"
       role="region"
-      aria-label="Lunar Meteor Shower and Interactive Technology Bubbles"
+      aria-label="Interactive Technology Galaxy Showcase"
     >
-      {/* 1. Deep Space Twinkling Stars & Real-Time Meteors Canvas */}
-      <canvas ref={canvasRef} className="lunar-simulation-canvas" />
+      {/* ==================================================================
+          LEFT COLUMN: Interactive Zero-Gravity Technology Galaxy
+          ================================================================== */}
+      <div className="skills-galaxy-visual-col">
+        <div
+          ref={containerRef}
+          className="lunar-meteor-viewport"
+          role="region"
+          aria-label="Lunar Meteor Shower and Interactive Technology Bubbles"
+        >
+          {/* 1. Deep Space Twinkling Stars & Real-Time Meteors Canvas */}
+          <canvas ref={canvasRef} className="lunar-simulation-canvas" />
 
-      {/* 2. Floating & Draggable Technology Glass Bubbles Layer */}
-      <div className="lunar-bubbles-dom-layer">
-        {activeBubbles.map((skill) => {
-          const isSelected = selectedSkill?.id === skill.id;
+          {/* 2. Floating & Draggable Technology Glass Bubbles Layer */}
+          <div className="lunar-bubbles-dom-layer">
+            {activeBubbles.map((skill) => {
+              const isSelected = selectedSkillId === skill.id;
+              const isHovered = hoveredSkillId === skill.id;
 
-          return (
-            <div
-              key={skill.id}
-              ref={(el) => {
-                if (el) bubbleElsRef.current[skill.id] = el;
-              }}
-              className={`tech-glass-bubble bubble-batch-${skill.batch} ${
-                isSelected ? 'bubble-selected' : ''
-              }`}
-              style={{
-                '--skill-accent': skill.accentColor,
-                opacity: 0,
-                pointerEvents: 'none',
-                transform: 'translate3d(-9999px, -9999px, 0)',
-              }}
-              onPointerDown={(e) => handlePointerDown(e, skill)}
-              tabIndex={0}
-              role="button"
-              aria-label={`${skill.name} - Click for verified details, drag to float`}
-              title={`${skill.name} — Click to inspect, drag to float`}
-            >
-              {/* Glass Sphere Body Shading & Reflections */}
-              <div className="bubble-glass-body">
-                <div className="glass-crescent-highlight" />
-                <div className="glass-ambient-rim" />
-                <div className="glass-bottom-sheen" />
-              </div>
+              return (
+                <div
+                  key={skill.id}
+                  ref={(el) => {
+                    if (el) bubbleElsRef.current[skill.id] = el;
+                  }}
+                  className={`tech-glass-bubble bubble-batch-${skill.batch} ${
+                    isSelected ? 'bubble-selected' : ''
+                  } ${isHovered ? 'bubble-hovered' : ''}`}
+                  style={{
+                    '--skill-accent': skill.accentColor,
+                    opacity: 0,
+                    pointerEvents: 'none',
+                    transform: 'translate3d(-9999px, -9999px, 0)',
+                  }}
+                  onPointerDown={(e) => handlePointerDown(e, skill)}
+                  onMouseEnter={() => setHoveredSkillId(skill.id)}
+                  onMouseLeave={() => setHoveredSkillId(null)}
+                  tabIndex={0}
+                  role="button"
+                  aria-label={`${skill.name} - Click for verified details, drag to float`}
+                  title={`${skill.name} — Click to inspect, drag to float`}
+                >
+                  {/* Glass Sphere Body Shading & Reflections */}
+                  <div className="bubble-glass-body">
+                    <div className="glass-crescent-highlight" />
+                    <div className="glass-ambient-rim" />
+                    <div className="glass-bottom-sheen" />
+                  </div>
 
-              {/* Centered Vector Logo (Enlarged to 58% of bubble diameter without increasing bubble size) */}
-              <div className="bubble-logo-container">
-                <TechLogo name={skill.id} size="100%" />
-              </div>
+                  {/* Centered Vector Logo (Enlarged to 58% of bubble diameter without increasing bubble size) */}
+                  <div className="bubble-logo-container">
+                    <TechLogo name={skill.id} size="100%" />
+                  </div>
 
-              {/* Selection Ring */}
-              {isSelected && <div className="bubble-selected-ring" />}
+                  {/* Selection Ring */}
+                  {(isSelected || isHovered) && <div className="bubble-selected-ring" />}
+                </div>
+              );
+            })}
+          </div>
+
+          {/* 3. Bottom HUD Progress Status Indicator */}
+          <div className="lunar-hud-stage-tracker" aria-hidden="true">
+            <div className="tracker-stage-dots">
+              <span className={`tracker-dot ${activeStage >= 1 ? 'dot-active' : ''}`} />
+              <span className={`tracker-dot ${activeStage >= 2 ? 'dot-active' : ''}`} />
+              <span className={`tracker-dot ${activeStage >= 3 ? 'dot-active' : ''}`} />
             </div>
-          );
-        })}
+            <div className="tracker-status-text">
+              {activeStage === 0 && 'SCROLL TO INITIATE METEOR SHOWER'}
+              {activeStage === 1 && 'STAGE 1 // 4 CORE FOUNDATION BUBBLES'}
+              {activeStage === 2 && 'STAGE 2 // 9 SYSTEMS & ENTERPRISE BUBBLES'}
+              {activeStage === 3 && 'STAGE 3 // ALL 13 ZERO-GRAVITY BUBBLES ACTIVE'}
+            </div>
+            <div className="tracker-hint-pill">
+              <Move size={12} />
+              <span>DRAG BUBBLES · CLICK TO INSPECT</span>
+            </div>
+          </div>
+        </div>
       </div>
 
-      {/* 3. Top-Right Floating Technology Details Panel (Click to reveal, lightweight & cinematic) */}
-      {selectedSkill && (
-        <div className="skills-tech-info-card" role="region" aria-label="Technology Information">
-          <div className="info-card-header">
-            <div className="info-card-badge-col">
-              <span className="info-card-tag">// VERIFIED ARCHITECTURE</span>
-              <h3 className="info-card-name">{selectedSkill.name}</h3>
-            </div>
-            <button
-              type="button"
-              className="info-card-close-btn"
-              onClick={() => setSelectedSkill(null)}
-              aria-label="Close Information Panel"
-            >
-              <X size={16} />
-            </button>
-          </div>
-
-          <div className="info-card-category-row">
-            <span className="info-card-cat-pill">{selectedSkill.category}</span>
-            <span className="info-card-batch-pill">Batch 0{selectedSkill.batch}</span>
-          </div>
-
-          <p className="info-card-role">{selectedSkill.role}</p>
-
-          <div className="info-card-footer">
-            <CheckCircle2 size={13} className="verified-check-icon" />
-            <span>Sourced from verified production project records</span>
-          </div>
-        </div>
-      )}
-
-      {/* 4. Bottom HUD Progress Status Indicator */}
-      <div className="lunar-hud-stage-tracker" aria-hidden="true">
-        <div className="tracker-stage-dots">
-          <span className={`tracker-dot ${activeStage >= 1 ? 'dot-active' : ''}`} />
-          <span className={`tracker-dot ${activeStage >= 2 ? 'dot-active' : ''}`} />
-          <span className={`tracker-dot ${activeStage >= 3 ? 'dot-active' : ''}`} />
-        </div>
-        <div className="tracker-status-text">
-          {activeStage === 0 && 'SCROLL TO INITIATE METEOR SHOWER'}
-          {activeStage === 1 && 'STAGE 1 // 4 CORE FOUNDATION BUBBLES'}
-          {activeStage === 2 && 'STAGE 2 // 9 SYSTEMS & ENTERPRISE BUBBLES'}
-          {activeStage === 3 && 'STAGE 3 // ALL 13 ZERO-GRAVITY BUBBLES ACTIVE'}
-        </div>
-        <div className="tracker-hint-pill">
-          <Move size={12} />
-          <span>DRAG BUBBLES · CLICK TO INSPECT</span>
-        </div>
+      {/* ==================================================================
+          RIGHT COLUMN: Dedicated Technology Information Panel
+          ================================================================== */}
+      <div className="skills-galaxy-details-col">
+        <TechDetailsPanel
+          skill={displaySkill}
+          isHovered={Boolean(hoveredSkillId)}
+          onSelectTech={(item) => {
+            setSelectedSkillId(item.id);
+            setHoveredSkillId(null);
+          }}
+        />
       </div>
     </div>
   );
