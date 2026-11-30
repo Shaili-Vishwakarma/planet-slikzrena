@@ -1,0 +1,88 @@
+:root {
+  /* Color Palette per specification */
+  --color-near-black: #080B12;
+  --color-deep-navy: #0D1220;
+  --color-muted-violet: #9B83D5;
+  --color-muted-violet-rgb: 155, 131, 213;
+  --color-soft-cyan: #83B8C9;
+  --color-soft-cyan-rgb: 131, 184, 201;
+  --color-warm-amber: #D9A36A;
+  --color-warm-amber-rgb: 217, 163, 106;
+  --color-off-white: #E9EAF0;
+  --color-secondary-grey: #9299AA;
+
+  /* Glassmorphism Presets */
+  --glass-bg: rgba(13, 18, 32, 0.45);
+  --glass-bg-hover: rgba(22, 29, 48, 0.65);
+  --glass-border: rgba(155, 131, 213, 0.18);
+  --glass-border-hover: rgba(155, 131, 213, 0.38);
+  --glass-border-active: rgba(155, 131, 213, 0.7);
+  --glass-blur: blur(12px);
+  --glass-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7), 0 0 20px -5px rgba(155, 131, 213, 0.12);
+
+  /* Fonts */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Outfit', 'Space Grotesk', sans-serif;
+  --font-mono: 'Space Grotesk', monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--color-near-black);
+  color: var(--color-off-white);
+  font-family: var(--font-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--color-near-black);
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.app-root {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-near-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(155, 131, 213, 0.25);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(155, 131, 213, 0.5);
+}
+
+/* Focus outline for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-muted-violet);
+  outline-offset: 3px;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
