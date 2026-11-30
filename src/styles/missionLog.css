@@ -476,15 +476,16 @@
   .mission-stage-container {
     height: 100%;
   }
-  /* On mobile: center active card at bottom */
+  /* On mobile: center active card elevated cleanly above bottom milestone strip */
   .mission-card-wrapper {
     position: absolute;
     top: auto !important;
     left: 50% !important;
-    bottom: 2rem !important;
+    bottom: 3.8rem !important;
     transform: translate(-50%, 20px);
     width: calc(100% - 2rem);
-    max-width: 380px;
+    max-width: 390px;
+    z-index: 15;
   }
   .mission-card-wrapper.card-active {
     transform: translate(-50%, 0);
@@ -492,10 +493,33 @@
   .mission-card-wrapper.card-inactive {
     transform: translate(-50%, 16px);
   }
+  .mission-experience-card {
+    padding: 1.1rem 1.25rem;
+  }
+  .card-bullet-text {
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+  /* Horizontal scrollable milestone strip on narrow screens to eliminate vertical collision */
   .mission-milestone-nav {
-    bottom: 0.5rem;
+    bottom: 0.65rem;
     right: 50%;
     transform: translateX(50%);
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: calc(100vw - 1.5rem);
+    padding: 3px 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    z-index: 20;
+  }
+  .mission-milestone-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .milestone-nav-pill {
+    padding: 0.26rem 0.55rem;
+    font-size: 0.72rem;
+    flex-shrink: 0;
   }
 }
 

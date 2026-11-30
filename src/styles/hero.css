@@ -618,6 +618,191 @@
   50% { transform: scale(1.15); color: #B794F4; }
 }
 
+/* Mobile Hamburger Menu Toggle Button */
+.top-nav-mobile-menu-btn {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  background: var(--glass-bg);
+  border: 1px solid rgba(155, 131, 213, 0.28);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--color-off-white);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.top-nav-mobile-menu-btn:hover {
+  background: var(--glass-bg-hover);
+  border-color: #00f0ff;
+  color: #00f0ff;
+}
+
+.top-nav-mobile-menu-btn.menu-open {
+  background: rgba(0, 240, 255, 0.15);
+  border-color: #00f0ff;
+  color: #00f0ff;
+}
+
+/* Mobile Glassmorphic Navigation Drawer */
+.top-nav-mobile-drawer {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: 1.25rem 1.5rem 1.75rem 1.5rem;
+  animation: slideDrawerDown 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  z-index: 99;
+}
+
+@keyframes slideDrawerDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.top-nav-mobile-drawer.nav-drawer-theme-dark {
+  background: rgba(6, 9, 19, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(155, 131, 213, 0.28);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85);
+}
+
+.top-nav-mobile-drawer.nav-drawer-theme-light {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.95);
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+}
+
+.mobile-drawer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.mobile-drawer-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #00f0ff;
+}
+
+.nav-drawer-theme-light .mobile-drawer-tag {
+  color: #0284c7;
+}
+
+.mobile-drawer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+}
+
+.mobile-drawer-link-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  color: var(--color-off-white);
+  font-family: var(--font-primary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.nav-drawer-theme-light .mobile-drawer-link-btn {
+  background: rgba(15, 23, 42, 0.03);
+  border-color: rgba(226, 232, 240, 0.9);
+  color: #0f172a;
+}
+
+.mobile-drawer-link-btn:hover,
+.mobile-drawer-link-btn:active {
+  background: rgba(0, 240, 255, 0.12);
+  border-color: #00f0ff;
+  color: #00f0ff;
+  transform: translateX(4px);
+}
+
+.nav-drawer-theme-light .mobile-drawer-link-btn:hover,
+.nav-drawer-theme-light .mobile-drawer-link-btn:active {
+  background: rgba(2, 132, 199, 0.1);
+  border-color: #0284c7;
+  color: #0284c7;
+  transform: translateX(4px);
+}
+
+.mobile-drawer-arrow {
+  opacity: 0.6;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.mobile-drawer-link-btn:hover .mobile-drawer-arrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+.mobile-drawer-footer {
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nav-drawer-theme-light .mobile-drawer-footer {
+  border-top-color: rgba(226, 232, 240, 0.9);
+}
+
+.mobile-drawer-resume-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.2) 0%, rgba(155, 131, 213, 0.25) 100%);
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  border-radius: 9999px;
+  color: #ffffff;
+  font-family: var(--font-primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.nav-drawer-theme-light .mobile-drawer-resume-btn {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+.mobile-drawer-resume-btn:hover {
+  background: #00f0ff;
+  color: #060913;
+  box-shadow: 0 0 16px rgba(0, 240, 255, 0.4);
+}
+
 /* Floating Bottom-Right Skip Intro Button (Visible while video is being scrolled, disappears at hero section) */
 .bottom-right-skip-btn {
   position: fixed;
@@ -1138,6 +1323,9 @@
 @media (max-width: 868px) {
   .top-nav-menu {
     display: none;
+  }
+  .top-nav-mobile-menu-btn {
+    display: inline-flex;
   }
   .top-nav {
     padding: 0 1.25rem;

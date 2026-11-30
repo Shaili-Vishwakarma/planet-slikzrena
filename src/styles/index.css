@@ -32,6 +32,11 @@
   padding: 0;
 }
 
+html, body, #root {
+  overflow-x: clip;
+  max-width: 100vw;
+}
+
 html {
   background-color: var(--color-near-black);
   color: var(--color-off-white);
