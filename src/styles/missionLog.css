@@ -1,0 +1,595 @@
+/* ==========================================================================
+   Section 04 — Mission Log (Professional Experience)
+   Pure White Background, 3D Curved S-Path, Asteroids & Experience Cards
+   ========================================================================== */
+
+.mission-log-section {
+  position: relative;
+  width: 100%;
+  margin-top: 0;
+  background-color: #ffffff;
+  color: #0f172a;
+  overflow: visible;
+  z-index: 20;
+}
+
+/* Ambient Focus Dim Layer (Background fades away when orb & experience card are highlighted) */
+.mission-ambient-dim-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(241, 245, 249, 0.6) 100%
+  );
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mission-ambient-dim-layer.dim-active {
+  opacity: 1;
+}
+
+/* Background ribbons fade away when active milestone is in focus */
+.mission-stage-focused .mission-skill-ribbon-s-container,
+.mission-stage-focused .mission-background-ribbons {
+  opacity: 0.24;
+  transition: opacity 0.6s ease-out;
+}
+
+/* Pinned 100vh Viewport (Managed by GSAP pinSpacing) */
+.mission-sticky-viewport {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --------------------------------------------------------------------------
+   Background Translucent 3D Ribbons
+   -------------------------------------------------------------------------- */
+.mission-background-ribbons {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ribbons-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Section Header Hero Component (Top of Section, Spacious & Elegant)
+   -------------------------------------------------------------------------- */
+.mission-title-hero-component {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  min-height: auto;
+  z-index: 35;
+  user-select: none;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+  padding: calc(80px + clamp(2.8rem, 4.8vh, 4rem)) 4vw clamp(1rem, 2vh, 1.75rem) 4vw;
+  transition: opacity 0.35s ease-out, transform 0.35s ease-out;
+  will-change: transform, opacity;
+}
+
+.mission-title-hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.mission-tag-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: clamp(0.3rem, 0.6vh, 0.5rem);
+}
+
+.mission-tag-number {
+  font-family: var(--font-mono);
+  font-size: clamp(0.9rem, 1.1vw, 1.05rem);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: #0284c7;
+  text-shadow: 0 0 12px rgba(2, 132, 199, 0.2);
+}
+
+.mission-main-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 4.2vw, 3.8rem);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  color: #0f172a;
+  margin-bottom: clamp(0.35rem, 0.7vh, 0.55rem);
+  text-transform: uppercase;
+}
+
+.title-serif-italic {
+  font-style: italic;
+  font-weight: 400;
+  color: #0f172a;
+}
+
+.title-bold-blue {
+  font-style: italic;
+  font-weight: 900;
+  color: #0284c7;
+  text-shadow: 0 4px 24px rgba(2, 132, 199, 0.35);
+}
+
+.mission-subtitle-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 1.2vw, 1.25rem);
+  width: 100%;
+  max-width: 620px;
+  margin-bottom: clamp(0.35rem, 0.7vh, 0.55rem);
+}
+
+.mission-subtitle-line {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #0284c7 60%, rgba(2, 132, 199, 0.2) 100%);
+  border-radius: 9999px;
+}
+
+.mission-subtitle-line.right-line {
+  background: linear-gradient(90deg, rgba(2, 132, 199, 0.2) 0%, #0284c7 40%, transparent 100%);
+}
+
+.mission-subtitle-text {
+  font-family: var(--font-mono);
+  font-size: clamp(0.82rem, 1vw, 0.98rem);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #334155;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mission-header-tagline {
+  font-family: var(--font-primary);
+  font-size: clamp(0.9rem, 1.15vw, 1.08rem);
+  font-weight: 400;
+  line-height: 1.5;
+  color: #64748b;
+  letter-spacing: 0.01em;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   Centralized 3D Stage Container
+   -------------------------------------------------------------------------- */
+.mission-stage-container {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  height: 100%;
+  margin: 0 auto;
+  z-index: 5;
+  transform: translateY(4vh);
+}
+
+/* SVG Route & Spaceship Layer */
+.mission-route-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.route-path-track {
+  filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.06));
+}
+
+.connector-line {
+  transition: stroke 0.3s ease, stroke-width 0.3s ease;
+}
+
+.connector-dot {
+  transition: fill 0.3s ease, r 0.3s ease;
+}
+
+.connector-pulse {
+  animation: connectorPulseAnim 2s infinite ease-out;
+}
+
+@keyframes connectorPulseAnim {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* Three.js Asteroids Layer */
+.asteroid-three-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.asteroid-three-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Experience Cards Layer (Display strictly ONE at a time)
+   -------------------------------------------------------------------------- */
+.mission-cards-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.mission-card-wrapper {
+  position: absolute;
+  width: 360px;
+  max-width: 90vw;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(calc(-50% + 24px));
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+/* Active Card State: Appears with smooth fade in vertical center and highlighted focus */
+.mission-card-wrapper.card-active {
+  opacity: 1;
+  transform: translateY(-50%) scale(1.02);
+  pointer-events: auto;
+}
+
+.mission-card-wrapper.card-active .mission-experience-card {
+  border-color: rgba(2, 132, 199, 0.45);
+  box-shadow:
+    0 25px 60px -10px rgba(15, 23, 42, 0.12),
+    0 0 32px rgba(2, 132, 199, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Inactive Card State: Disappears smoothly */
+.mission-card-wrapper.card-inactive {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(calc(-50% + 24px));
+}
+
+/* White Glassmorphic Experience Card */
+.mission-experience-card {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 18px;
+  padding: 1.85rem 2rem;
+  box-shadow:
+    0 20px 45px -10px rgba(15, 23, 42, 0.08),
+    0 4px 16px rgba(2, 132, 199, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.mission-experience-card:hover {
+  border-color: rgba(2, 132, 199, 0.3);
+  box-shadow:
+    0 25px 50px -10px rgba(15, 23, 42, 0.12),
+    0 8px 24px rgba(2, 132, 199, 0.1);
+}
+
+.card-badge-row {
+  margin-bottom: 0.5rem;
+}
+
+.card-experience-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #0284c7;
+  text-transform: uppercase;
+}
+
+.card-company-title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: #0f172a;
+  margin-bottom: 0.35rem;
+}
+
+.card-role-title {
+  font-family: var(--font-primary);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #0284c7;
+  margin-bottom: 0.85rem;
+  letter-spacing: 0.01em;
+}
+
+.card-period-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+}
+
+.card-calendar-icon {
+  color: #0f172a;
+  flex-shrink: 0;
+}
+
+.card-period-text {
+  font-family: var(--font-primary);
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: #334155;
+  letter-spacing: 0.02em;
+}
+
+/* Bullet Items */
+.card-bullets-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.card-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.card-bullet-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0284c7;
+  flex-shrink: 0;
+  margin-top: 0.45rem;
+  box-shadow: 0 0 6px rgba(2, 132, 199, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   Milestone Quick Navigation Pills
+   -------------------------------------------------------------------------- */
+.mission-milestone-nav {
+  position: absolute;
+  bottom: 2rem;
+  right: 4.5vw;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  max-width: 620px;
+  gap: 0.45rem;
+  z-index: 30;
+}
+
+.milestone-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #e2e8f0;
+  border-radius: 9999px;
+  color: #64748b;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  transition: all 0.25s ease;
+}
+
+.milestone-nav-pill:hover {
+  background: #ffffff;
+  border-color: #0284c7;
+  color: #0284c7;
+  transform: translateY(-1px);
+}
+
+.milestone-nav-pill.nav-pill-active {
+  background: #0284c7;
+  border-color: #0284c7;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+}
+
+.nav-pill-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Design
+   -------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .mission-title-hero-component {
+    padding-top: clamp(3.8rem, 7vh, 5.5rem);
+  }
+  .mission-card-wrapper {
+    width: 320px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mission-log-section {
+    min-height: 220vh;
+  }
+  .mission-title-hero-component {
+    height: 48vh;
+    min-height: 280px;
+    padding-top: 3.5rem;
+  }
+  .mission-subtitle-row {
+    gap: 0.65rem;
+  }
+  .mission-stage-container {
+    height: 100%;
+  }
+  /* On mobile: center active card at bottom */
+  .mission-card-wrapper {
+    position: absolute;
+    top: auto !important;
+    left: 50% !important;
+    bottom: 2rem !important;
+    transform: translate(-50%, 20px);
+    width: calc(100% - 2rem);
+    max-width: 380px;
+  }
+  .mission-card-wrapper.card-active {
+    transform: translate(-50%, 0);
+  }
+  .mission-card-wrapper.card-inactive {
+    transform: translate(-50%, 16px);
+  }
+  .mission-milestone-nav {
+    bottom: 0.5rem;
+    right: 50%;
+    transform: translateX(50%);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Expanding Arc Dome Transition (Cosmos to White Mission Log)
+   -------------------------------------------------------------------------- */
+.mission-arc-crest-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 60;
+  display: block;
+}
+
+.arc-transition-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 45;
+  transition: opacity 0.3s ease-out;
+}
+
+.arc-expanding-dome {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 180vw;
+  height: 150vh;
+  border-radius: 50% 50% 0 0;
+  background: radial-gradient(circle at 50% 0%, #ffffff 60%, #f8fafc 100%);
+  box-shadow:
+    0 -25px 80px rgba(2, 132, 199, 0.12),
+    0 -10px 30px rgba(245, 215, 127, 0.15);
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.arc-crest-glow {
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.7) 25%,
+    rgba(245, 215, 127, 0.9) 50%,
+    rgba(56, 189, 248, 0.7) 75%,
+    transparent 100%
+  );
+  filter: blur(4px);
+  border-radius: 9999px;
+}
+
+/* --------------------------------------------------------------------------
+   Wide Flowing S-Shaped 3D Silk Ribbon with Horizontal Marquee
+   -------------------------------------------------------------------------- */
+.mission-skill-ribbon-s-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.skill-ribbon-s-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.skill-text-path-stream {
+  font-family: var(--font-primary);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  fill: #1e293b;
+  user-select: none;
+}
+
+.skill-text-content {
+  fill: #1e293b;
+}
+
+@media (max-width: 768px) {
+  .mission-skill-ribbon-s-container {
+    opacity: 0.4;
+  }
+}
