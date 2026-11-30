@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Project & Experience Showcase — Unified Seamless Architecture
+   Integrates Section 03 (Project Galaxy) and Section 04 (Mission Log)
+   Zero jumping, zero premature overlap, 100% scroll-driven & reversible
+   ========================================================================== */
+
+.project-experience-showcase {
+  position: relative;
+  width: 100%;
+  background-color: #060913;
+  overflow: visible;
+  z-index: 10;
+}
+
+/* Invisible navigation anchors for TopNav and Profile Navigation */
+.showcase-anchor-projects,
+.showcase-anchor-experience {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* Pinned 100vh Viewport Stage (Pinned by GSAP ScrollTrigger) */
+.showcase-pinned-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* LAYER 1: Project Galaxy Stage */
+.showcase-galaxy-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 5;
+  background-color: #060913;
+  background-image: url('/galaxy-bg.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  padding: clamp(1.2rem, 2.5vh, 2.2rem) 4vw clamp(1.2rem, 2.5vh, 2.2rem) 4vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  will-change: opacity, transform;
+}
+
+/* LAYER 2: White Arc Transition Layer */
+.showcase-arc-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 15;
+}
+
+/* LAYER 3: Mission Log Stage */
+.showcase-mission-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 25;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  will-change: opacity, transform;
+}
